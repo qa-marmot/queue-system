@@ -46,8 +46,8 @@ $(document).ready(function() {
       const validData = data.filter(row =>
         row && row.number && row.status &&
         [QueueManager.STATUS_WAITING, 
-         QueueManager.STATUS_APPRAISING, 
-         QueueManager.STATUS_COMPLETED].includes(row.status)
+        QueueManager.STATUS_APPRAISING, 
+        QueueManager.STATUS_COMPLETED].includes(row.status)
       );
       
       // 番号順にソート
