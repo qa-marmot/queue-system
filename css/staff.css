@@ -1,0 +1,330 @@
+/**
+ * スタッフ向け管理画面のスタイル
+ */
+
+:root {
+  --color-primary: #1a73e8;
+  --color-green: #34a853;
+  --color-red: #d93025;
+  --color-yellow: #fbbc05;
+  --color-grey: #5f6368;
+  --color-bg: #f5f7fa;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+  margin: 0;
+  padding: 15px;
+  background-color: var(--color-bg);
+}
+
+.site-header {
+  margin-bottom: 20px;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.8em;
+  color: #333;
+}
+
+.controls {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  font-size: 1em;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn .material-icons {
+  font-size: 1.2em;
+}
+
+#btn-add {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+#btn-clear {
+  background-color: var(--color-red);
+  color: white;
+}
+
+#btn-refresh {
+  background-color: var(--color-grey);
+  color: white;
+}
+
+#staff-list {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: var(--shadow-md);
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#staff-list th,
+#staff-list td {
+  border-bottom: 1px solid #ddd;
+  padding: 10px 16px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+#staff-list th {
+  background-color: #f2f2f2;
+  font-size: 0.9em;
+  text-transform: uppercase;
+  color: #555;
+}
+
+tr[data-status="待機中"] {
+  background-color: #fff;
+}
+
+tr[data-status="案内中"] {
+  background-color: #e8f0fe;
+  font-weight: bold;
+}
+
+tr[data-status="完了"] {
+  background-color: #f8f9fa;
+}
+
+tr[data-status="完了"] td {
+  color: #888;
+}
+
+.number-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2em;
+  font-weight: 700;
+  color: var(--color-primary);
+  background-color: #e8f0fe;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  line-height: 1;
+}
+
+tr[data-status="案内中"] .number-badge {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+tr[data-status="完了"] .number-badge {
+  background-color: #f1f3f4;
+  color: #888;
+  text-decoration: line-through;
+}
+
+.status-text {
+  font-weight: bold;
+}
+
+.wait-time {
+  font-size: 0.9em;
+  color: var(--color-grey);
+}
+
+.wait-time.warning {
+  color: var(--color-red);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-start;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  font-size: 0.9em;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-btn .material-icons {
+  font-size: 1.1em;
+}
+
+.btn-start {
+  background-color: var(--color-green);
+  color: white;
+}
+
+.btn-complete {
+  background-color: var(--color-yellow);
+  color: #333;
+}
+
+.btn-delete {
+  background-color: #fce8e6;
+  color: var(--color-red);
+}
+
+.btn-delete:hover:not(:disabled) {
+  background-color: #f9dedc;
+}
+
+.action-btn:hover:not(:disabled) {
+  opacity: 0.8;
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+#toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  border-radius: 8px;
+  background-color: #333;
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  z-index: 2000;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s, visibility 0.3s, top 0.3s;
+}
+
+#toast.show {
+  visibility: visible;
+  opacity: 1;
+  top: 30px;
+}
+
+#toast.error {
+  background-color: var(--color-red);
+}
+
+#toast.success {
+  background-color: var(--color-green);
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  #staff-list thead {
+    display: none;
+  }
+
+  #staff-list tr {
+    display: block;
+    margin-bottom: 15px;
+    border: none;
+    box-shadow: var(--shadow-sm);
+    border-radius: 8px;
+  }
+
+  #staff-list td {
+    display: block;
+    text-align: right;
+    border: none;
+    border-bottom: 1px dashed #ddd;
+    position: relative;
+    padding: 12px;
+    padding-left: 50%;
+  }
+
+  #staff-list tr td:last-child {
+    border-bottom: none;
+  }
+
+  #staff-list td:before {
+    content: attr(data-label);
+    position: absolute;
+    left: 12px;
+    width: 45%;
+    padding-right: 10px;
+    text-align: left;
+    font-weight: bold;
+    color: #555;
+  }
+
+  .actions {
+    justify-content: flex-end;
+  }
+
+  #staff-list td[data-label="番号"] {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}

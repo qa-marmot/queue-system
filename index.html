@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>順番待ち状況</title>
+  <link rel="stylesheet" href="css/customer.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <h1>順番待ち状況</h1>
+  </header>
+
+  <main class="container">
+
+    <!-- ステータスサマリー -->
+    <section class="status-summary" aria-label="ステータス集計">
+      <article class="status-card card-waiting">
+        <h2 class="status-label">待機中</h2>
+        <p class="status-count" id="count-waiting" aria-live="polite">0組</p>
+      </article>
+      <article class="status-card card-appraising">
+        <h2 class="status-label">案内中</h2>
+        <p class="status-count" id="count-appraising" aria-live="polite">0組</p>
+      </article>
+      <article class="status-card card-completed">
+        <h2 class="status-label">完了</h2>
+        <p class="status-count" id="count-completed" aria-live="polite">0組</p>
+      </article>
+    </section>
+
+    <aside id="loading-message" aria-live="polite">
+      <div class="loading-spinner" role="status" aria-label="読み込み中"></div>
+      <p class="loading-text">最新の情報を読み込んでいます...</p>
+    </aside>
+
+    <section class="queue-section" aria-label="順番待ちリスト">
+      <ul id="queue-display" class="queue-list"></ul>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+
+</html>

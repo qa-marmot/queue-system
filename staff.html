@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>順番待ち管理ダッシュボード</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="css/staff.css">
+</head>
+
+<body>
+
+  <aside id="loading-overlay" role="status" aria-live="polite" aria-label="処理中">
+    <div class="spinner"></div>
+  </aside>
+
+  <output id="toast" role="status" aria-live="polite"></output>
+
+  <header class="site-header">
+    <h1>順番待ち管理ダッシュボード</h1>
+  </header>
+
+  <nav class="controls" aria-label="主要操作">
+    <button id="btn-add" class="btn" type="button">
+      <i class="material-icons" aria-hidden="true">add_circle_outline</i> 
+      <span>新規受付</span>
+    </button>
+    <button id="btn-clear" class="btn" type="button">
+      <i class="material-icons" aria-hidden="true">delete_sweep</i> 
+      <span>完了をクリア</span>
+    </button>
+    <button id="btn-refresh" class="btn" type="button">
+      <i class="material-icons" aria-hidden="true">refresh</i> 
+      <span>更新</span>
+    </button>
+  </nav>
+
+  <main>
+    <section aria-label="順番待ちリスト管理">
+      <table id="staff-list">
+        <thead>
+          <tr>
+            <th scope="col">番号</th>
+            <th scope="col">受付時間 (経過)</th>
+            <th scope="col">ステータス</th>
+            <th scope="col">操作</th>
+          </tr>
+        </thead>
+        <tbody id="list-body">
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/staff.js"></script>
+</body>
+
+</html>

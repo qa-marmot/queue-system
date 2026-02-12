@@ -1,0 +1,249 @@
+/**
+ * 顧客向け表示画面のスタイル
+ */
+
+html {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background-color: #f8f9fa;
+  color: #212529;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* --- ヘッダー --- */
+.site-header {
+  background-color: #ffffff;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid #dee2e6;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #0d6efd;
+}
+
+/* --- メインコンテナ --- */
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ステータスカードエリア */
+.status-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.status-card {
+  flex: 1 1 30%;
+  min-width: 200px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  padding: 16px;
+  transition: transform 0.2s ease;
+}
+
+.status-card:hover {
+  transform: translateY(-3px);
+}
+
+.status-card h2 {
+  margin: 0;
+}
+
+.status-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.status-count {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* --- カラー --- */
+.card-waiting {
+  border-top: 5px solid #ffc107;
+}
+
+.card-waiting .status-label {
+  color: #ffa000;
+}
+
+.card-appraising {
+  border-top: 5px solid #0d6efd;
+}
+
+.card-appraising .status-label {
+  color: #0d6efd;
+}
+
+.card-completed {
+  border-top: 5px solid #198754;
+}
+
+.card-completed .status-label {
+  color: #198754;
+}
+
+/* --- キューリスト --- */
+.queue-section {
+  margin-top: 24px;
+}
+
+.queue-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (min-width: 600px) {
+  .queue-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.queue-item {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.card-number {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #343a40;
+}
+
+.card-status {
+  font-size: 1.5rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+/* --- ステータス別デザイン --- */
+.queue-item.status-completed {
+  border-color: #198754;
+  animation: pulse-green 2s infinite;
+}
+
+.queue-item.status-completed .card-status {
+  background-color: #e6f7ec;
+  color: #198754;
+}
+
+.queue-item.status-appraising {
+  border-color: #0d6efd;
+}
+
+.queue-item.status-appraising .card-status {
+  background-color: #e7f0ff;
+  color: #0d6efd;
+}
+
+.queue-item.status-waiting {
+  border-color: #ffc107;
+}
+
+.queue-item.status-waiting .card-status {
+  background-color: #fff8e1;
+  color: #ffa000;
+}
+
+/* --- ローディング・エラー --- */
+#loading-message {
+  text-align: center;
+  padding: 40px;
+}
+
+.loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #0d6efd;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  animation: rotation 1s linear infinite;
+}
+
+.loading-text {
+  margin-top: 16px;
+  font-size: 1.25rem;
+  color: #6c757d;
+}
+
+.empty-message {
+  background-color: #eef;
+  border: 1px solid #cce;
+  color: #335;
+  padding: 24px;
+  border-radius: 8px;
+  font-size: 1.25rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+.error-message {
+  background-color: #f8d7da;
+  border: 1px solid #f5c2c7;
+  color: #842029;
+  padding: 24px;
+  border-radius: 8px;
+}
+
+@keyframes pulse-green {
+  0% {
+    box-shadow: 0 0 0 0 rgba(25, 135, 84, 0.4);
+  }
+
+  70% {
+    box-shadow: 0 0 0 12px rgba(25, 135, 84, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(25, 135, 84, 0);
+  }
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
